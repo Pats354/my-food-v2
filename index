@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f5">
+<title>myfood. — Sinu toidumaailm</title>
+<style>
+:root{--bg:#f7f8f5;--surface:#fff;--ink:#17231c;--muted:#758078;--line:#e7ebe5;--green:#286746;--green2:#eaf2ec;--lime:#d9edbd;--shadow:0 12px 32px rgba(27,52,36,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.shell{max-width:1120px;margin:auto;padding:0 22px 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0 18px}.brand{font-size:25px;font-weight:850;letter-spacing:-1.3px}.brand span{color:var(--green)}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:750}.profile-btn{border:1px solid var(--line);background:#fff;border-radius:50%;width:42px;height:42px;font-size:17px}
+nav{display:flex;gap:7px;overflow:auto;padding:8px 0 17px;scrollbar-width:none}nav button{white-space:nowrap;padding:11px 15px;border-radius:999px;background:transparent;color:#66736a;font-weight:700;font-size:13px}nav button.active{background:var(--ink);color:#fff}
+main{min-height:60vh}.view{display:none}.view.active{display:block}.hero{background:#eaf1e9;border-radius:26px;padding:27px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(29px,5vw,47px);letter-spacing:-2px;line-height:1.05;margin:10px 0}.hero p{color:#53665a;line-height:1.6;max-width:440px}.hero-art{min-height:220px;border-radius:20px;background:linear-gradient(135deg,#d9e7d6,#f3e8d7);display:flex;align-items:center;justify-content:center;font-size:100px}
+.btn{background:var(--green);color:white;padding:12px 17px;border-radius:13px;font-weight:750}.btn.secondary{background:var(--green2);color:var(--green)}.btn.dark{background:var(--ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.7px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 3px 14px rgba(20,40,25,.025)}.recipe{padding:0;overflow:hidden}.recipe-visual{height:150px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#edf2e8,#f5e9d8)}.recipe-body{padding:15px}.recipe h3{margin:5px 0 7px;font-size:16px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tag{font-size:11px;padding:6px 9px;border-radius:999px;background:#f0f3ef;color:#53665a}.nutrition{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.nutrition div{background:#f7f8f5;border-radius:10px;padding:8px;text-align:center}.nutrition b{display:block;font-size:14px}.nutrition span{font-size:10px;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center}.stack{display:grid;gap:12px}.field label{display:block;font-size:13px;font-weight:750;margin:12px 0 6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;color:var(--ink);outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#82a58d}.upload{border:1.5px dashed #b9c9bc;border-radius:16px;padding:22px;text-align:center;background:#f8faf7}.upload input{max-width:100%;margin-top:12px}.preview{max-width:100%;max-height:270px;object-fit:contain;border-radius:14px;margin-top:12px}.notice{background:#fff7e6;border:1px solid #f0dfb8;border-radius:13px;padding:12px;color:#745b25;font-size:12px;line-height:1.5}.soft{background:var(--green2);border-radius:14px;padding:14px}.meal{padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.empty{padding:25px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:15px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:35px 0 10px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,25,18,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);background:#fff;border-radius:24px;padding:24px;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}.progress{height:5px;background:#edf0ec;border-radius:9px;margin:16px 0 22px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:50%}.choice{display:grid;gap:8px}.choice button{padding:13px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink)}.choice button.selected{border-color:var(--green);background:var(--green2);color:var(--green);font-weight:750}.modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+@media(max-width:760px){.shell{padding:0 15px 30px}.hero{grid-template-columns:1fr;padding:22px}.hero-art{min-height:135px;font-size:72px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recipe-visual{height:115px}.section-head{margin-top:23px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.recipe{display:grid;grid-template-columns:105px 1fr}.recipe-visual{height:100%;min-height:135px}.recipe-body{padding:12px}.nutrition{gap:4px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="eyebrow">Sinu igapäevane toidukaaslane</div><div class="brand">myfood<span>.</span></div></div><button class="profile-btn" onclick="showProfile()" aria-label="Profiil">☺</button></header>
+<nav>
+<button class="active" data-view="home">Avasta</button>
+<button data-view="recipes">Retseptid</button>
+<button data-view="cook">AI Chef</button>
+<button data-view="diary">Toidupäevik</button>
+<button data-view="history">Ajalugu</button>
+</nav>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div><div class="eyebrow">Tere tulemast sinu toidumaailma</div><h1>Mida täna<br>head teeme?</h1><p>Leia uusi maitseid, kogu lemmikretsepte ja avasta, mida oma köögis olemasolevast valmistada.</p><button class="btn" onclick="showView('recipes')">Avasta retsepte <span aria-hidden="true">→</span></button></div><div class="hero-art" aria-label="Toidukauss">🥗</div></div>
+<div class="section-head"><h2>Valitud ideed</h2><button class="btn secondary" onclick="showView('recipes')">Kõik retseptid</button></div>
+<div id="featured" class="grid"></div>
+<div class="section-head"><h2>Sinu toidupäev</h2><span class="small" id="todayLabel"></span></div>
+<div class="card"><div id="homeDiary" class="muted">Sinu tänane päevik on veel tühi.</div><button class="btn secondary" style="margin-top:12px" onclick="showView('diary')">Ava toidupäevik</button></div>
+</section>
+<section id="recipes" class="view">
+<div class="section-head"><div><div class="eyebrow">Leia uus lemmik</div><h2>Retseptikogu</h2></div></div>
+<div class="field"><input id="recipeSearch" placeholder="Otsi retsepti või koostisosa…" oninput="renderRecipes()"></div>
+<div class="row" style="flex-wrap:wrap;margin:10px 0 16px"><button class="btn secondary" onclick="setFilter('Kõik')">Kõik</button><button class="btn secondary" onclick="setFilter('Hommikusöök')">Hommikusöök</button><button class="btn secondary" onclick="setFilter('Põhiroog')">Põhiroad</button><button class="btn secondary" onclick="setFilter('Vahepala')">Vahepalad</button></div>
+<div id="recipeGrid" class="grid"></div>
+</section>
+<section id="cook" class="view">
+<div class="section-head"><div><div class="eyebrow">Sinu köögi loovabiline</div><h2>AI Chef</h2><p class="small">Lisa foto või kirjuta koostisosad – retseptiideed algavad siit.</p></div></div>
+<div class="card stack">
+<div class="upload"><div style="font-size:35px">📷</div><b>Lisa foto oma toiduainetest</b><p class="small">Vali pilt külmkapist, kapist või laual olevatest koostisosadest.</p><input type="file" id="photo" accept="image/*"><img id="preview" class="preview" hidden alt="Valitud toidupilt"></div>
+<div class="field"><label for="ingredients">Koostisosad (soovi korral)</label><textarea id="ingredients" placeholder="Näiteks munad, tomat, juust…"></textarea></div>
+<button class="btn" onclick="findRecipes()">Leia retseptiideid</button>
+<div id="aiNotice" class="notice">Pildi automaatne tuvastamine vajab turvalist serveripoolset AI-ühendust. Praegune GitHub Pagesi versioon saab pilti valida ja näidata, kuid ei saa veel pilti ise analüüsida. Ära lisa siia API-võtit.</div>
+<div id="aiResults"></div>
+</div>
+</section>
+<section id="diary" class="view">
+<div class="section-head"><div><div class="eyebrow">Pane kirja, mida nautisid</div><h2>Toidupäevik</h2></div></div>
+<div class="card">
+<div class="field"><label for="mealType">Söögikord</label><select id="mealType"><option>Hommikusöök</option><option>Lõunasöök</option><option>Õhtusöök</option><option>Vahepala</option></select></div>
+<div class="field"><label for="mealName">Mida sõid?</label><input id="mealName" placeholder="Kirjuta toidu nimi"></div>
+<button class="btn" onclick="addMeal()">Lisa päevikusse</button>
+</div>
+<div class="section-head"><h2>Tänased söögikorrad</h2></div><div class="card" id="diaryList"></div>
+</section>
+<section id="history" class="view">
+<div class="section-head"><div><div class="eyebrow">Sinu varasemad toidukorrad</div><h2>Toidupäeviku ajalugu</h2></div></div><div class="card" id="historyList"></div>
+</section>
+</main>
+<footer>myfood. · Söö mitmekesiselt ja naudi avastamist.</footer>
+</div>
+<div class="modal-backdrop" id="onboarding">
+<div class="modal">
+<div class="eyebrow">Tere tulemast My Foodi</div><h2 id="questionTitle">Kas sööd tavaliselt hommikusööki?</h2><p class="small" id="questionHelp">Sinu vastus aitab meil retseptiideid paremini esile tuua.</p>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="choice" id="choices"></div>
+<div class="modal-actions"><button class="btn secondary" id="backBtn" onclick="prevQuestion()">Tagasi</button><button class="btn" id="nextBtn" onclick="nextQuestion()">Jätka</button></div>
+</div>
+</div>
+<div class="modal-backdrop" id="profileModal">
+<div class="modal"><div class="row" style="justify-content:space-between"><h2>Sinu eelistused</h2><button class="profile-btn" onclick="closeProfile()">✕</button></div><p class="small">Saad oma esmakordse seadistuse vastuseid siin muuta.</p><div id="profileContent"></div></div>
+</div>
+<script>
+const recipes=[
+{id:1,name:"Marjane kaerahelbepuder",type:"Hommikusöök",emoji:"🥣",time:"10 min",tags:["Kiire","Taimetoit"],ingredients:["kaerahelbed","piim või taimne jook","marjad","banaan"],steps:"Keeda kaerahelbed piimas või taimses joogis pehmeks. Lisa marjad ja viilutatud banaan.",nutrients:{protein:"12 g",carbs:"58 g",fat:"9 g",fiber:"9 g"}},
+{id:2,name:"Kana-avokaado wrap",type:"Põhiroog",emoji:"🌯",time:"20 min",tags:["Lihtne","Toitev"],ingredients:["tortilla","küpsetatud kana","avokaado","salat","tomat"],steps:"Täida tortilla kana, avokaado ja köögiviljadega. Keera tihedalt rulli ja lõika pooleks.",nutrients:{protein:"31 g",carbs:"39 g",fat:"17 g",fiber:"8 g"}},
+{id:3,name:"Tomati-mozzarella pasta",type:"Põhiroog",emoji:"🍝",time:"25 min",tags:["Itaalia","Taimetoit"],ingredients:["pasta","tomatid","mozzarella","küüslauk","basiilik"],steps:"Keeda pasta. Kuumuta pannil tomatid ja küüslauk, sega pastaga ning lisa mozzarella ja basiilik.",nutrients:{protein:"20 g",carbs:"66 g",fat:"16 g",fiber:"5 g"}},
+{id:4,name:"Munavõileib värske kurgiga",type:"Hommikusöök",emoji:"🥪",time:"10 min",tags:["Kiire"],ingredients:["täisteraleib","munad","kurk","toorjuust"],steps:"Keeda munad, määri leivale toorjuust ning lisa viilutatud muna ja kurk.",nutrients:{protein:"17 g",carbs:"30 g",fat:"13 g",fiber:"6 g"}},
+{id:5,name:"Kikerherne-kauss",type:"Põhiroog",emoji:"🥙",time:"15 min",tags:["Taimne","Kiire"],ingredients:["kikerherned","riis","kurk","tomat","jogurt"],steps:"Pane kaussi keedetud riis, loputatud kikerherned ja tükeldatud köögiviljad. Lisa maitsestatud jogurt.",nutrients:{protein:"16 g",carbs:"61 g",fat:"11 g",fiber:"12 g"}},
+{id:6,name:"Jogurt marjade ja pähklitega",type:"Vahepala",emoji:"🫐",time:"5 min",tags:["Kiire","Lihtne"],ingredients:["maitsestamata jogurt","marjad","pähklid","mesi"],steps:"Tõsta jogurt kaussi, lisa marjad ja hakitud pähklid. Soovi korral nirista peale veidi mett.",nutrients:{protein:"14 g",carbs:"25 g",fat:"12 g",fiber:"4 g"}},
+{id:7,name:"Ahjukartul lõhega",type:"Põhiroog",emoji:"🐟",time:"35 min",tags:["Ahjuroog"],ingredients:["kartul","lõhe","sidrun","till","jogurt"],steps:"Küpseta sektoriteks lõigatud kartulid ahjus. Küpseta lõhe eraldi, maitsesta sidruni ja tilliga ning serveeri jogurtikastmega.",nutrients:{protein:"29 g",carbs:"43 g",fat:"19 g",fiber:"5 g"}},
+{id:8,name:"Banaani-kaerapannkoogid",type:"Hommikusöök",emoji:"🥞",time:"15 min",tags:["Magus","Lihtne"],ingredients:["banaan","muna","kaerahelbed","jogurt"],steps:"Purusta banaan, sega muna ja kaerahelvestega. Küpseta väikesed pannkoogid ning serveeri jogurtiga.",nutrients:{protein:"15 g",carbs:"42 g",fat:"11 g",fiber:"6 g"}}
+];
+let meals=JSON.parse(localStorage.getItem("myfood_meals")||"[]");
+let profile=JSON.parse(localStorage.getItem("myfood_profile")||"null");
+let filter="Kõik",qIndex=0,answers={};
+const questions=[
+{key:"breakfast",title:"Kas sööd tavaliselt hommikusööki?",help:"Aitame sul leida ideid, mis sobivad sinu tavapärase päevaga.",options:["Jah, peaaegu alati","Vahel","Tavaliselt mitte","Oleneb päevast"]},
+{key:"variety",title:"Kas soovid näha, kui mitmekesiselt oled päeva jooksul söönud?",help:"Saad soovi korral vaadata toidugruppide ülevaadet – ilma kaloripiirangute või punktideta.",options:["Jah, soovin mitmekesisuse ülevaadet","Ei, soovin lihtsalt retsepte"]}
+];
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="recipes")renderRecipes()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function recipeCard(r){return `<article class="card recipe"><div class="recipe-visual">${r.emoji}</div><div class="recipe-body"><div class="small">${r.type} · ${r.time}</div><h3>${r.name}</h3><div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div><div class="nutrition"><div><b>${r.nutrients.protein}</b><span>Valk</span></div><div><b>${r.nutrients.carbs}</b><span>Süsivesikud</span></div><div><b>${r.nutrients.fat}</b><span>Rasvad</span></div></div><div class="small">Kiudained: ${r.nutrients.fiber}</div><button class="btn secondary" style="width:100%;margin-top:12px" onclick="openRecipe(${r.id})">Vaata retsepti</button></div></article>`}
+function renderRecipes(){let term=(document.getElementById("recipeSearch")?.value||"").toLowerCase();let list=recipes.filter(r=>(filter==="Kõik"||r.type===filter)&&(`${r.name} ${r.ingredients.join(" ")}`).toLowerCase().includes(term));document.getElementById("recipeGrid").innerHTML=list.map(recipeCard).join("")||'<div class="empty">Sobivat retsepti ei leitud.</div>'}
+function setFilter(f){filter=f;renderRecipes()}
+function openRecipe(id){let r=recipes.find(x=>x.id===id);document.getElementById("aiResults").innerHTML=`<div class="card" style="margin-top:14px"><div style="font-size:40px">${r.emoji}</div><h3>${r.name}</h3><p>${r.steps}</p><b>Koostisosad</b><p>${r.ingredients.join(", ")}</p><b>Toitainete ligikaudne info portsjoni kohta</b><div class="nutrition"><div><b>${r.nutrients.protein}</b><span>Valk</span></div><div><b>${r.nutrients.carbs}</b><span>Süsivesikud</span></div><div><b>${r.nutrients.fat}</b><span>Rasvad</span></div></div><p class="small">Kiudained: ${r.nutrients.fiber}. Tegelikud väärtused sõltuvad kogustest ja kasutatud toodetest.</p><button class="btn" onclick="addRecipeToDiary(${r.id})">Lisa päevikusse</button></div>`;showView("cook")}
+function addRecipeToDiary(id){let r=recipes.find(x=>x.id===id);meals.unshift({type:"Söögikord",name:r.name,date:new Date().toLocaleDateString("et-EE"),stamp:new Date().toISOString()});saveMeals();showView("diary")}
+function addMeal(){let name=document.getElementById("mealName").value.trim();if(!name)return;meals.unshift({type:document.getElementById("mealType").value,name,date:new Date().toLocaleDateString("et-EE"),stamp:new Date().toISOString()});document.getElementById("mealName").value="";saveMeals()}
+function saveMeals(){localStorage.setItem("myfood_meals",JSON.stringify(meals));renderMeals()}
+function renderMeals(){let today=new Date().toLocaleDateString("et-EE");let todayMeals=meals.filter(m=>m.date===today);let html=todayMeals.map(m=>`<div class="meal"><b>${escapeHTML(m.type)}</b><div>${escapeHTML(m.name)}</div><span class="small">${escapeHTML(m.date)}</span></div>`).join("")||'<div class="empty">Tänane päevik on veel tühi.</div>';document.getElementById("diaryList").innerHTML=html;document.getElementById("homeDiary").innerHTML=todayMeals.length?todayMeals.map(m=>`<div class="meal"><b>${escapeHTML(m.type)}</b> · ${escapeHTML(m.name)}</div>`).join(""):"Sinu tänane päevik on veel tühi.";document.getElementById("historyList").innerHTML=meals.map(m=>`<div class="meal"><b>${escapeHTML(m.date)}</b><div>${escapeHTML(m.type)} · ${escapeHTML(m.name)}</div></div>`).join("")||'<div class="empty">Ajalugu on veel tühi.</div>'}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function findRecipes(){let raw=document.getElementById("ingredients").value.trim();if(!raw){document.getElementById("aiResults").innerHTML='<div class="notice">Praegu saad retseptiideid otsida sisestatud koostisosade põhjal. Pildi automaatseks tuvastamiseks tuleb enne AI-server ühendada.</div>';return}let terms=raw.toLowerCase().split(/,| ja /).map(x=>x.trim()).filter(Boolean);let matches=recipes.map(r=>({...r,score:r.ingredients.filter(i=>terms.some(t=>i.includes(t)||t.includes(i))).length})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,4);document.getElementById("aiResults").innerHTML=matches.length?`<h3>Sinu koostisosadega sobivad ideed</h3><div class="grid">${matches.map(recipeCard).join("")}</div>`:'<div class="empty">Nende koostisosadega täpset vastet ei leidnud. Proovi lisada mõni teine koostisosa või sirvi retseptikogu.</div>'}
+document.getElementById("photo").addEventListener("change",e=>{let f=e.target.files?.[0];if(!f)return;let img=document.getElementById("preview");img.src=URL.createObjectURL(f);img.hidden=false;document.getElementById("aiNotice").textContent="Pilt on valitud. Selle sisu automaatseks tuvastamiseks vajab My Food turvalist serveripoolset AI-ühendust; praegu pilt üksnes kuvatakse."});
+function showQuestion(){let q=questions[qIndex];document.getElementById("questionTitle").textContent=q.title;document.getElementById("questionHelp").textContent=q.help;document.getElementById("progressBar").style.width=((qIndex+1)/questions.length*100)+"%";document.getElementById("choices").innerHTML=q.options.map(o=>`<button class="${answers[q.key]===o?"selected":""}" onclick="choose('${q.key}',${JSON.stringify(o).replace(/"/g,"&quot;")})">${o}</button>`).join("");document.getElementById("backBtn").style.visibility=qIndex===0?"hidden":"visible";document.getElementById("nextBtn").textContent=qIndex===questions.length-1?"Valmis":"Jätka"}
+function choose(k,v){answers[k]=v;showQuestion()}
+function nextQuestion(){let q=questions[qIndex];if(!answers[q.key]){document.getElementById("questionHelp").textContent="Vali palun üks vastus, et jätkata.";return}if(qIndex<questions.length-1){qIndex++;showQuestion()}else{profile=answers;localStorage.setItem("myfood_profile",JSON.stringify(profile));document.getElementById("onboarding").classList.remove("show")}}
+function prevQuestion(){if(qIndex>0){qIndex--;showQuestion()}}
+function showProfile(){if(!profile){document.getElementById("onboarding").classList.add("show");return}document.getElementById("profileContent").innerHTML=questions.map(q=>`<div class="field"><label>${q.title}</label><select id="p_${q.key}">${q.options.map(o=>`<option ${profile[q.key]===o?"selected":""}>${o}</option>`).join("")}</select></div>`).join("")+'<button class="btn" onclick="saveProfileEdits()">Salvesta muudatused</button>';document.getElementById("profileModal").classList.add("show")}
+function saveProfileEdits(){questions.forEach(q=>profile[q.key]=document.getElementById("p_"+q.key).value);localStorage.setItem("myfood_profile",JSON.stringify(profile));closeProfile()}
+function closeProfile(){document.getElementById("profileModal").classList.remove("show")}
+function init(){document.getElementById("todayLabel").textContent=new Date().toLocaleDateString("et-EE",{weekday:"long",day:"numeric",month:"long"});document.getElementById("featured").innerHTML=recipes.slice(0,3).map(recipeCard).join("");renderRecipes();renderMeals();if(!profile){document.getElementById("onboarding").classList.add("show");showQuestion()}}
+init();
+</script>
+</body>
+</html>
